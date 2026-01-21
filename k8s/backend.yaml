@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: YOUR_DOCKER_USER/app2-backend:latest
+        image: donamkhanh1409/app2-backend:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 5001

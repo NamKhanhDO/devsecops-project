@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: YOUR_DOCKER_USER/app1-frontend:latest
+        image: donamkhanh1409/app1-frontend:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 5000
