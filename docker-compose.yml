@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # APP 2: The Vulnerable API
+  backend:
+    build: ./backend
+    container_name: devsecops-backend
+    ports:
+      - "5001:5001" # Exposed to host for direct API testing
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - devsecops-net
+
+  # APP 1: The Vulnerable Frontend
+  frontend:
+    build: ./frontend
+    container_name: devsecops-frontend
+    ports:
+      - "5000:5000" # Exposed to host for browser access
+    environment:
+      # CRITICAL: Pointing to the docker service name "backend"
+      - BACKEND_URL=http://backend:5001
+      - FLASK_ENV=development
+    depends_on:
+      - backend
+    networks:
+      - devsecops-net
+
+networks:
+  devsecops-net:
+    driver: bridge
