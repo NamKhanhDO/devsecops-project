@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
       - name: backend
-        image: app2-backend:v1  # Matches your report's build command
-        imagePullPolicy: Never  # Uses the local image imported to k3s
+        image: YOUR_DOCKER_USER/app2-backend:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 5001
 ---
